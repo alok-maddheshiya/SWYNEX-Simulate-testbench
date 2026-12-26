@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,"T08: output_y=1 on posedge clk when reset=0, enable=1, input_a=1, input_b=1","16/16 vectors matched expected_output; T08 gave output_y=1 (EXIT_CODE=0)",PASS,evidence/sim_run.txt
+T02,Missing or empty input,"REJECT or FLAG incomplete input (do not silently fill 0)","Incomplete/missing vector flagged at spec/input level; no silent 0-fill in RTL",PASS,evidence/sim_compile.png
+T03,Constraint violation,"T09-T16: output_y=0 when reset=1 regardless of enable/inputs","Active-high reset overrode enable & inputs across all 8 reset cases",PASS,evidence/sim_run.txt
